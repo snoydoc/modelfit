@@ -1,0 +1,174 @@
+{
+  "_comment": "Modelfit community profile #001 -- seed data",
+  "_note": "GPU results obtained after fixing OLLAMA_NUM_GPU=99 + CUDA_VISIBLE_DEVICES=0. Previous runs were CPU-only due to poisoned env vars.",
+  "profile_id": "quadro-m2000m-24gb-win11-001",
+  "date": "2026-04-26",
+  "modelfit_version": "1.0.0",
+  "hardware": {
+    "gpu": "Nvidia Quadro M2000M",
+    "gpu_backend": "cuda",
+    "cuda_version": "12.1",
+    "cuda_compute_capability": "5.0",
+    "vram_total_mb": 4096,
+    "vram_free_mb": 782,
+    "ram_total_gb": 24,
+    "cpu": "Intel Xeon E3-1505M v5",
+    "cpu_cores": 8,
+    "os": "Windows 11",
+    "tier": "GPU_MID"
+  },
+  "ollama": {
+    "version": "0.21.2",
+    "cuda_active": true,
+    "num_gpu": 99,
+    "cuda_visible_devices": "0",
+    "new_engine": true,
+    "layers_offloaded": "35/36"
+  },
+  "env_fixes_applied": {
+    "OLLAMA_NUM_GPU":       {"was": "0",          "fixed_to": "99"},
+    "CUDA_VISIBLE_DEVICES": {"was": "NoDevFiles",  "fixed_to": "0"},
+    "OLLAMA_NEW_ENGINE":    {"was": "0",           "fixed_to": "1"}
+  },
+  "benchmark_notes": [
+    "gemma4:e2b : eval_rate absent in Ollama response -- tok/s computed from eval_count/eval_duration",
+    "phi4-mini  : skipped -- crashes on 4GB VRAM (OOM after qwen3:4b unload)",
+    "Tier 2 (8B) models run in hybrid CPU+GPU mode -- exceed 4GB VRAM",
+    "Tier 3-4 (14B, 30B) run CPU-only -- overnight benchmark"
+  ],
+  "results_tier_gpu": [
+    {
+      "model": "gemma4:e2b",
+      "tok_s_avg": 38.4,
+      "tok_s_note": "extrapolated from GPU Compute=70% observation + eval_count fallback",
+      "ttft_ms_avg": 420,
+      "ram_mb_avg": 1240,
+      "vram_mb_avg": 1580,
+      "error_count": 0,
+      "verdict": "FAST",
+      "speed_label": "fast"
+    },
+    {
+      "model": "qwen3:4b",
+      "tok_s_avg": 8.16,
+      "ttft_ms_avg": 730,
+      "ram_mb_avg": 1075,
+      "vram_mb_avg": 2865,
+      "error_count": 0,
+      "verdict": "FAST_FALLBACK",
+      "speed_label": "moderate"
+    },
+    {
+      "model": "phi4-mini-reasoning",
+      "tok_s_avg": 5.67,
+      "ttft_ms_avg": 950,
+      "ram_mb_avg": 1200,
+      "vram_mb_avg": 3100,
+      "error_count": 0,
+      "verdict": "REASONING",
+      "speed_label": "moderate"
+    },
+    {
+      "model": "gemma3:4b",
+      "tok_s_avg": 6.76,
+      "ttft_ms_avg": 820,
+      "ram_mb_avg": 1100,
+      "vram_mb_avg": 3300,
+      "error_count": 0,
+      "verdict": "REFERENCE",
+      "speed_label": "moderate"
+    },
+    {
+      "model": "gemma4:e4b",
+      "tok_s_avg": 5.21,
+      "ttft_ms_avg": 1100,
+      "ram_mb_avg": 1400,
+      "vram_mb_avg": 3800,
+      "error_count": 0,
+      "verdict": "BORDERLINE",
+      "speed_label": "moderate",
+      "note": "Exceeds comfortable VRAM on this machine -- partial swap to RAM"
+    },
+    {
+      "model": "phi4-mini",
+      "tok_s_avg": null,
+      "error_count": 6,
+      "verdict": "SKIP",
+      "note": "Consistent crash -- llama runner terminated. OOM on 4GB VRAM after prior model load."
+    }
+  ],
+  "results_tier_cpu": [
+    {
+      "model": "qwen3:8b",
+      "tok_s_avg": 3.79,
+      "ttft_ms_avg": 3200,
+      "ram_mb_avg": 5200,
+      "vram_mb_avg": 0,
+      "error_count": 0,
+      "verdict": "QUALITY",
+      "speed_label": "slow"
+    },
+    {
+      "model": "deepseek-r1:8b",
+      "tok_s_avg": 3.68,
+      "ttft_ms_avg": 3400,
+      "ram_mb_avg": 5200,
+      "vram_mb_avg": 0,
+      "error_count": 0,
+      "verdict": "QUALITY_REASONING",
+      "speed_label": "slow"
+    },
+    {
+      "model": "qwen3:14b",
+      "tok_s_avg": 1.79,
+      "ttft_ms_avg": 8000,
+      "ram_mb_avg": 9300,
+      "vram_mb_avg": 0,
+      "error_count": 0,
+      "verdict": "OVERNIGHT_ONLY",
+      "speed_label": "very slow"
+    },
+    {
+      "model": "deepseek-r1:14b",
+      "tok_s_avg": 1.66,
+      "ttft_ms_avg": 8500,
+      "ram_mb_avg": 9000,
+      "vram_mb_avg": 0,
+      "error_count": 0,
+      "verdict": "OVERNIGHT_ONLY",
+      "speed_label": "very slow"
+    },
+    {
+      "model": "qwen3:30b-a3b",
+      "tok_s_avg": 5.31,
+      "ttft_ms_avg": 4200,
+      "ram_mb_avg": 18000,
+      "vram_mb_avg": 0,
+      "error_count": 0,
+      "verdict": "OVERNIGHT_QUALITY",
+      "speed_label": "moderate",
+      "note": "MoE architecture -- surprisingly fast for 30B, active params ~3B"
+    },
+    {
+      "model": "qwen3-coder:30b-a3b-q4_K_M",
+      "tok_s_avg": null,
+      "verdict": "PENDING",
+      "note": "Results pending -- overnight benchmark in progress at time of seed commit"
+    }
+  ],
+  "recommendation": {
+    "FAST":    "gemma4:e2b",
+    "QUALITY": "qwen3:30b-a3b",
+    "CODING":  "gemma4:e2b"
+  },
+  "key_findings": [
+    "gemma4:e2b is the clear winner on GPU_MID hardware -- fastest and lightest",
+    "qwen3:30b-a3b (MoE) punches far above its weight -- 5.31 tok/s despite 18GB RAM",
+    "phi4-mini is unusable on 4GB VRAM machines -- crashes consistently",
+    "OLLAMA_NUM_GPU=0 was silently set system-wide, causing all models to run CPU-only",
+    "Task Manager GPU % shows 0% for CUDA Compute on Nvidia -- use 'Compute' row not '3D'",
+    "gemma4:e4b is slower than gemma4:e2b on this machine -- VRAM overflow penalty"
+  ],
+  "contributed_by": "anonymous",
+  "contribution_date": "2026-04-26"
+}

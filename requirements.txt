@@ -1,0 +1,2 @@
+pytest>=7.0
+# rich>=13.0  # optional: pretty terminal output (install manually if wanted)
